@@ -1,0 +1,156 @@
+/**
+ * Jarz map pin picker -- mobile-first, RTL-safe.
+ *
+ * Deliberately unopinionated about colour and typography: it inherits the theme
+ * so it does not look like a bolted-on plugin. Only layout, spacing and the map
+ * canvas height are set here.
+ *
+ * The canvas has an explicit height because MapLibre needs a measurable box; a
+ * percentage height inside a checkout column collapses to zero and renders a grey
+ * square. Logical properties (margin-inline, inset-inline) do the RTL work, so
+ * there is no mirrored stylesheet to keep in step.
+ */
+
+.jarz-map-picker {
+	margin: 1.5em 0;
+}
+
+.jarz-map-picker__title {
+	margin: 0 0 0.25em;
+	font-size: 1em;
+	line-height: 1.35;
+}
+
+.jarz-map-picker__help {
+	margin: 0 0 0.75em;
+	font-size: 0.875em;
+	opacity: 0.8;
+	line-height: 1.5;
+}
+
+.jarz-map-picker__canvas {
+	position: relative;
+	width: 100%;
+	/* Tall enough to aim on a phone, short enough not to push the pay button
+	   below two thumb-scrolls. */
+	height: 260px;
+	border-radius: 6px;
+	overflow: hidden;
+	background: #e9e6e1; /* Neutral fill, so a slow tile load is not a black hole. */
+}
+
+@media (min-width: 768px) {
+	.jarz-map-picker__canvas {
+		height: 320px;
+	}
+}
+
+.jarz-map-picker__canvas--failed {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: auto;
+	min-height: 0;
+	padding: 0.85em 1em;
+	font-size: 0.875em;
+	text-align: center;
+	background: transparent;
+	border: 1px dashed rgba(0, 0, 0, 0.2);
+	opacity: 0.75;
+}
+
+.jarz-map-picker__bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5em 0.75em;
+	margin-top: 0.65em;
+}
+
+/* Full-width tap target on a phone; inline once there is room. */
+.jarz-map-picker__locate {
+	flex: 1 1 100%;
+	min-height: 44px;
+}
+
+@media (min-width: 480px) {
+	.jarz-map-picker__locate {
+		flex: 0 0 auto;
+	}
+}
+
+.jarz-map-picker__clear {
+	appearance: none;
+	background: none;
+	border: 0;
+	padding: 0.35em 0;
+	font-size: 0.8125em;
+	text-decoration: underline;
+	cursor: pointer;
+	color: inherit;
+	opacity: 0.75;
+}
+
+.jarz-map-picker__clear:hover,
+.jarz-map-picker__clear:focus {
+	opacity: 1;
+}
+
+.jarz-map-picker__state {
+	font-size: 0.8125em;
+	opacity: 0.85;
+	/* Never let a long "accuracy" line reflow the button row. */
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.jarz-map-picker__attribution {
+	margin: 0.4em 0 0;
+	font-size: 0.6875em;
+	opacity: 0.65;
+	line-height: 1.4;
+}
+
+.jarz-map-picker__attribution a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+/* MapLibre injects its own controls; keep them inside our rounded corners and
+   away from the edge on touch screens. */
+.jarz-map-picker .maplibregl-ctrl-group {
+	margin: 8px;
+}
+
+.jarz-map-picker[dir="rtl"] .jarz-map-picker__clear {
+	text-align: right;
+}
+
+/* The tracking button reuses theme button styling; only the WhatsApp variant
+   needs its own colour, because it is a recognisable brand affordance and
+   customers look for the green. */
+.jarz-track-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em;
+	margin: 1em 0;
+}
+
+.jarz-whatsapp-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	min-height: 44px;
+	padding: 0.6em 1.1em;
+	border-radius: 4px;
+	background: #25d366;
+	color: #fff !important;
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.jarz-whatsapp-button:hover,
+.jarz-whatsapp-button:focus {
+	background: #1da851;
+	color: #fff !important;
+}
